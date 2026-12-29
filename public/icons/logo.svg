@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sentry">
+  <rect width="512" height="512" rx="112" fill="#ffcd00"/>
+  <g fill="none" stroke="#1a1400" stroke-width="30" stroke-linecap="round">
+    <path d="M133 156a118 118 0 0 0 0 134M379 156a118 118 0 0 1 0 134"/>
+    <path d="M83 118a186 186 0 0 0 0 210M429 118a186 186 0 0 1 0 210"/>
+  </g>
+  <path d="M256 124a99 99 0 0 0-99 99c0 70 74 124 99 183 25-59 99-113 99-183a99 99 0 0 0-99-99z" fill="#d3121b"/>
+  <circle cx="256" cy="223" r="42" fill="#fff"/>
+</svg>

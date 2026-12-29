@@ -1,0 +1,23 @@
+[Unit]
+Description=Sentry SOS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sentry
+Group=sentry
+WorkingDirectory=/opt/sentry/current
+EnvironmentFile=/etc/sentry/sentry.env
+Environment=NODE_ENV=production HOST=127.0.0.1 DATA_DIR=/var/lib/sentry
+ExecStart=/opt/sentry/node/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=always
+RestartSec=1
+StateDirectory=sentry
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

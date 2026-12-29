@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Sentry SOS",
+  "short_name": "Sentry",
+  "description": "Hold one button for 3 seconds. Everyone in your group gets an alarm and your location.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffcd00",
+  "theme_color": "#ffcd00",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
