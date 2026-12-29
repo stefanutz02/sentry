@@ -136,7 +136,15 @@ if [[ ! -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ]]; then
 fi
 apply_site
 
-curl -fsS -m 10 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/health" >/dev/null || die "Sentry runs, but nginx does not reach it."
-sleep 2
-journalctl -u sentry --since '-1min' --no-pager -o cat | grep -E 'Email is ready|EMAIL IS NOT WORKING' | tail -1 || true
+# nginx reloads in the background, so the new site can take a moment to answer.
+online() {
+  for _ in $(seq 20); do
+    curl -fsS -m 5 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/health" >/dev/null 2>&1 && return 0
+    sleep 0.5
+  done
+  curl -sS -m 5 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/health" >/dev/null || true
+  return 1
+}
+online || die "Sentry runs, but nginx does not reach it. The reason is above."
+journalctl -u sentry -n 50 --no-pager -o cat | grep -E 'Email is ready|EMAIL IS NOT WORKING' | tail -1 || true
 say "Done: https://$DOMAIN"
