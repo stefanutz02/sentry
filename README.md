@@ -85,4 +85,8 @@ Keep the database: it holds the keys that phones subscribed with. Without it, ev
 
 Passwords are hashed with scrypt. Locations are visible only to your group, only while an SOS is active, and are deleted with the alert after 7 days.
 
-The font is [Barlow](https://github.com/jpt/barlow), under the SIL Open Font License.
+## License
+
+Copyright (C) 2026 Stefan Vasilescu. Licensed under the [GNU AGPL v3](LICENSE): you may use, change and share Sentry, but if you share or host a changed version, you must offer its source under the same license.
+
+The font is [Barlow](https://github.com/jpt/barlow), under the [SIL Open Font License](public/fonts/OFL.txt).

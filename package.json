@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "One button that alerts your people and shows them where you are.",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "engines": {
     "node": ">=22.13"
